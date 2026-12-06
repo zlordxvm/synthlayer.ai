@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synth Layer — Premium Website Marketplace (synthlayer.ai)</title>
+  <meta name="description" content="Buy ready-to-launch websites in Bronze, Gold, and Platinum tiers for Salon, Gym, Car, and Fashion businesses at Synth Layer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050811;
+      --bg-surface: #0b1120;
+      --bg-card: #10182b;
+      --bg-card-hover: #152038;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(34, 211, 238, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #22d3ee;
+      --gold: #eab308;
+      --bronze: #cd7f32;
+      --platinum: #e2e8f0;
+      --emerald: #10b981;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(234, 179, 8, 0.1), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.06), transparent 45%);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Animated Ambient Grid */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 8, 17, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(234, 179, 8, 0.6);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+    }
+
+    .brand-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Top Live Search Bar in Header */
+    .header-search {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .header-search input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border-radius: 999px;
+      background: rgba(16, 24, 43, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .header-search input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .search-suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #0e1628;
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: none;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      z-index: 60;
+    }
+
+    .search-suggestions.open {
+      display: block;
+      animation: fadeSlideDown 0.2s ease;
+    }
+
+    .suggestion-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 2px 8px 8px;
+    }
+
+    .suggestion-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .suggestion-tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .suggestion-tag:hover {
+      background: rgba(34, 211, 238, 0.22);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--text-main);
+    }
+
+    .btn-ai-top {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--cyan), var(--gold));
+      color: #050811;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-ai-top:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 68px 0 46px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      animation: floatPulse 3.5s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      max-width: 880px;
+      margin: 0 auto 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--gold), #f8fafc);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shineText 5s linear infinite;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 46px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--gold));
+      color: #050811;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(16, 24, 43, 0.8);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
+    }
+
+    /* Tier Overview Section (Bronze, Gold, Platinum) */
+    .tiers-section {
+      padding: 20px 0 64px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-header h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .tier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .tier-bronze {
+      border-top: 3px solid var(--bronze);
+    }
+    .tier-bronze:hover {
+      border-color: var(--bronze);
+      box-shadow: 0 18px 40px rgba(205, 127, 50, 0.14);
+    }
+
+    .tier-gold {
+      border-top: 3px solid var(--gold);
+      background: linear-gradient(180deg, rgba(234, 179, 8, 0.08), var(--bg-card) 45%);
+    }
+    .tier-gold:hover {
+      border-color: var(--gold);
+      box-shadow: 0 18px 40px rgba(234, 179, 8, 0.18);
+    }
+
+    .tier-platinum {
+      border-top: 3px solid var(--cyan);
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.1), var(--bg-card) 45%);
+    }
+    .tier-platinum:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 18px 45px rgba(34, 211, 238, 0.22);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .badge-bronze {
+      background: rgba(205, 127, 50, 0.18);
+      color: #f3b576;
+    }
+
+    .badge-gold {
+      background: rgba(234, 179, 8, 0.18);
+      color: #fde047;
+    }
+
+    .badge-platinum {
+      background: rgba(34, 211, 238, 0.18);
+      color: #67e8f9;
+    }
+
+    .tier-price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 6px 0 10px;
+    }
+
+    .tier-price span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tier-list {
+      list-style: none;
+      margin: 16px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .tier-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Storefront Section */
+    .store-section {
+      padding: 24px 0 80px;
+    }
+
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      color: var(--text-main);
+      border-color: var(--border-glow);
+    }
+
+    .chip.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Website Cards Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .product-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-glow);
+      box-shadow: 0 20px 44px rgba(2, 6, 23, 0.75);
+    }
+
+    .card-visual {
+      height: 155px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .cat-pill {
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(5, 8, 17, 0.75);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .visual-watermark {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(248, 250, 252, 0.92);
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .card-body p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Tier Selector inside each card */
+    .mini-tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-void);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-tab {
+      padding: 7px 6px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-tab.active-bronze {
+      background: rgba(205, 127, 50, 0.22);
+      color: #f3b576;
+    }
+
+    .mini-tab.active-gold {
+      background: rgba(234, 179, 8, 0.22);
+      color: #fde047;
+    }
+
+    .mini-tab.active-platinum {
+      background: rgba(34, 211, 238, 0.22);
+      color: #67e8f9;
+    }
+
+    .selected-tier-info {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.84rem;
+    }
+
+    .selected-tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .selected-tier-price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 20px 20px;
+    }
+
+    .btn-sm {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .empty-box {
+      display: none;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* Floating AI Chatbot Widget */
+    .ai-launcher {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(135deg, #0891b2, #ca8a04);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease;
+    }
+
+    .ai-launcher:hover {
+      transform: scale(1.04);
+    }
+
+    .ai-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 82px;
+      width: min(390px, calc(100vw - 32px));
+      height: 490px;
+      max-height: calc(100vh - 110px);
+      z-index: 75;
+      background: #0b1222;
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ai-drawer.open {
+      display: flex;
+      animation: fadeSlideUp 0.24s ease;
+    }
+
+    .ai-head {
+      padding: 14px 16px;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.16), rgba(234, 179, 8, 0.14));
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ai-head-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .ai-head-sub {
+      font-size: 0.74rem;
+      color: var(--emerald);
+    }
+
+    .ai-close {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .ai-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.87rem;
+    }
+
+    .msg {
+      padding: 10px 13px;
+      border-radius: 14px;
+      max-width: 86%;
+      line-height: 1.48;
+      white-space: pre-line;
+    }
+
+    .msg-bot {
+      background: #141f36;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      align-self: flex-start;
+    }
+
+    .msg-user {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #041019;
+      font-weight: 600;
+      align-self: flex-end;
+    }
+
+    .ai-quick-prompts {
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-top: 1px solid var(--border-subtle);
+      background: #080e1b;
+    }
+
+    .quick-q {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-subtle);
+      background: #070c17;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #10182b;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .ai-input-row button {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--cyan);
+      color: #050811;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Order / Inquiry Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 15, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 490px;
+      background: #0f172a;
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-summary {
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 0.88rem;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #070b14;
+      padding: 28px 0;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-menu a {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+      .header-search {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-grid"></div>
+
+  <!-- Top Navigation & Live Search Bar -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="brand">
+        <img src="logo.jpg" alt="Synth Layer Logo" />
+        <div>
+          <div class="brand-title">SYNTH LAYER</div>
+          <div class="brand-sub">synthlayer.ai</div>
+        </div>
+      </a>
+
+      <div class="header-search" id="searchWrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="topSearchInput"
+          placeholder="Search websites (e.g., Salon, Gym, Car, T-Shirt, Shirt, Pants)..."
+          autocomplete="off"
+        />
+        <div class="search-suggestions" id="searchSuggestions">
+          <div class="suggestion-label">Popular Website Categories</div>
+          <div class="suggestion-tags">
+            <button type="button" class="suggestion-tag" data-pick="Salon">Salon Websites</button>
+            <button type="button" class="suggestion-tag" data-pick="Gym">Gym &amp; Fitness</button>
+            <button type="button" class="suggestion-tag" data-pick="Car">Car &amp; Auto</button>
+            <button type="button" class="suggestion-tag" data-pick="T-Shirt">T-Shirt Store</button>
+            <button type="button" class="suggestion-tag" data-pick="Shirt">Shirt Store</button>
+            <button type="button" class="suggestion-tag" data-pick="Pants">Pants Store</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#tiers">Plans</a>
+        <a href="#marketplace">Websites</a>
+        <button type="button" class="btn-ai-top" id="openAiTopBtn">Ask Synth AI</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">2026 Edition • Bronze, Gold &amp; Platinum Website Tiers</div>
+        <h1>Buy Ready-Made Websites Built to Grow Your Business on <span class="gradient-text">Synth Layer</span></h1>
+        <p>
+          Choose from high-converting websites across Salon, Gym, Car, and Apparel categories—available in budget-friendly Bronze, balanced Gold, and full-featured Platinum editions.
+        </p>
+        <div class="hero-cta">
+          <a href="#marketplace" class="btn btn-primary">Explore Websites</a>
+          <a href="#tiers" class="btn btn-outline">Compare Bronze, Gold &amp; Platinum</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Tier Plan Comparison (Bronze < Gold < Platinum) -->
+    <section id="tiers" class="tiers-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Three Clear Pricing Tiers</h2>
+          <p>Start simple with Bronze, scale faster with Gold, or unlock complete custom automation with Platinum.</p>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-card tier-bronze">
+            <span class="tier-badge badge-bronze">Level 1 • Bronze</span>
+            <h3>Starter Edition</h3>
+            <div class="tier-price">₹1,999 <span>/ starting</span></div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Lowest-cost, clean single-page or starter website to get your business online fast.</p>
+            <ul class="tier-list">
+              <li>Responsive Mobile-First Design</li>
+              <li>Essential Business Sections &amp; Gallery</li>
+              <li>WhatsApp / Direct Contact Button</li>
+              <li>Fast Setup &amp; Basic SEO</li>
+            </ul>
+            <button type="button" class="btn btn-outline" style="width: 100%;" data-filter-tier="Bronze">Browse Bronze Websites</button>
+          </div>
+
+          <div class="tier-card tier-gold">
+            <span class="tier-badge badge-gold">Level 2 • Gold (Popular)</span>
+            <h3>Business Pro Edition</h3>
+            <div class="tier-price">₹4,999 <span>/ starting</span></div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Higher-tier multi-section website with animations, booking/catalog flow, and brand styling.</p>
+            <ul class="tier-list">
+              <li>Everything in Bronze + Smooth Animations</li>
+              <li>Interactive Catalog / Booking Inquiry</li>
+              <li>Custom Color Theme &amp; Logo Integration</li>
+              <li>Speed Optimization &amp; Priority Support</li>
+            </ul>
+            <button type="button" class="btn btn-primary" style="width: 100%;" data-filter-tier="Gold">Browse Gold Websites</button>
+          </div>
+
+          <div class="tier-card tier-platinum">
+            <span class="tier-badge badge-platinum">Level 3 • Platinum</span>
+            <h3>Enterprise Custom Edition</h3>
+            <div class="tier-price">₹9,999 <span>/ starting</span></div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Top-tier flagship website with AI chat assistant, full e-commerce/booking logic, and custom branding.</p>
+            <ul class="tier-list">
+              <li>Everything in Gold + Built-In AI Assistant</li>
+              <li>Full E-Commerce Cart / Advanced Filters</li>
+              <li>Custom Animations &amp; Premium UI Polish</li>
+              <li>Dedicated Deployment &amp; 30-Day Support</li>
+            </ul>
+            <button type="button" class="btn btn-outline" style="width: 100%;" data-filter-tier="Platinum">Browse Platinum Websites</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Website Marketplace Catalog -->
+    <section id="marketplace" class="store-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Website Storefront</h2>
+          <p>Select a category or switch between Bronze, Gold, and Platinum inside any card to check live pricing.</p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-row">
+            <div class="chip-group" id="categoryChips">
+              <span class="group-title">Category:</span>
+              <button type="button" class="chip active" data-cat="All">All</button>
+              <button type="button" class="chip" data-cat="Salon">Salon</button>
+              <button type="button" class="chip" data-cat="Gym">Gym</button>
+              <button type="button" class="chip" data-cat="Car">Car</button>
+              <button type="button" class="chip" data-cat="T-Shirt">T-Shirt</button>
+              <button type="button" class="chip" data-cat="Shirt">Shirt</button>
+              <button type="button" class="chip" data-cat="Pants">Pants</button>
+            </div>
+
+            <div class="chip-group" id="tierChips">
+              <span class="group-title">Tier Focus:</span>
+              <button type="button" class="chip active" data-tier="All">All Tiers</button>
+              <button type="button" class="chip" data-tier="Bronze">Bronze</button>
+              <button type="button" class="chip" data-tier="Gold">Gold</button>
+              <button type="button" class="chip" data-tier="Platinum">Platinum</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="empty-box" id="emptyBox">
+          No websites matched your search. Click <strong>All</strong> or ask <strong>Synth AI</strong> for a custom build.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="yearNow"></span> <strong>Synth Layer</strong> (synthlayer.ai) — Ready-Made &amp; Custom Websites.</div>
+      <div>Bronze • Gold • Platinum Editions</div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Sales Assistant -->
+  <button type="button" class="ai-launcher" id="aiLauncher">
+    <span>🤖</span>
+    <span>Synth AI Assistant</span>
+  </button>
+
+  <aside class="ai-drawer" id="aiDrawer" aria-label="Synth AI Sales Assistant">
+    <div class="ai-head">
+      <div>
+        <div class="ai-head-title">Synth AI Sales Guide</div>
+        <div class="ai-head-sub">● Online • Ask prices, tiers &amp; categories</div>
+      </div>
+      <button type="button" class="ai-close" id="aiClose">&times;</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg msg-bot">
+        Welcome to <strong>Synth Layer</strong>! 👋
+        Ask me about any website (Salon, Gym, Car, T-Shirt, Shirt, Pants) or compare <strong>Bronze, Gold, and Platinum</strong> pricing.
+      </div>
+    </div>
+
+    <div class="ai-quick-prompts" id="aiQuickPrompts">
+      <button type="button" class="quick-q" data-q="Compare Bronze, Gold, and Platinum">Bronze vs Gold vs Platinum</button>
+      <button type="button" class="quick-q" data-q="Salon website price">Salon Price</button>
+      <button type="button" class="quick-q" data-q="Gym website price">Gym Price</button>
+      <button type="button" class="quick-q" data-q="Clothing store website">T-Shirt / Shirt / Pants</button>
+    </div>
+
+    <form class="ai-input-row" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Ask about prices, features, or delivery..." required />
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+
+  <!-- Order / Buy Inquiry Modal -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="orderModalTitle" style="font-family: 'Space Grotesk', sans-serif;">Order Website</h3>
+        <button type="button" class="ai-close" id="closeOrderModal">&times;</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">
+        Confirm your selected website and tier below to request instant setup from Synth Layer.
+      </p>
+      <div class="modal-summary" id="orderSummary"></div>
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="buyerName">Your Name / Brand Name</label>
+          <input type="text" id="buyerName" placeholder="e.g., Royal Cuts Salon" required />
+        </div>
+        <div class="form-group">
+          <label for="buyerContact">WhatsApp Number or Email</label>
+          <input type="text" id="buyerContact" placeholder="e.g., +91 98765 43210" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Website Request</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const catalog = [
+      {
+        id: "salon",
+        category: "Salon",
+        name: "LuxeCut Salon & Beauty Studio",
+        gradient: "linear-gradient(135deg, #1e1b2e, #31253a)",
+        summary: "Stylish salon & grooming website with service rate cards, stylist showcase, and appointment booking.",
+        tiers: {
+          Bronze: { price: "₹1,999", note: "Single-page salon showcase + service list + WhatsApp booking button." },
+          Gold: { price: "₹4,999", note: "Multi-section animated site + gallery + appointment slot form." },
+          Platinum: { price: "₹9,999", note: "Full booking system + AI beauty assistant + custom branding & SEO." }
+        }
+      },
+      {
+        id: "gym",
+        category: "Gym",
+        name: "IronPulse Gym & Fitness Club",
+        gradient: "linear-gradient(135deg, #0c1f2c, #133142)",
+        summary: "High-energy fitness & gym website with membership plans, trainer profiles, and transformation gallery.",
+        tiers: {
+          Bronze: { price: "₹2,199", note: "Clean gym landing page + membership pricing + location map." },
+          Gold: { price: "₹5,299", note: "Animated workout sections + class timetable + trial pass form." },
+          Platinum: { price: "₹10,499", note: "AI fitness plan helper + member portal UI + full custom design." }
+        }
+      },
+      {
+        id: "car",
+        category: "Car",
+        name: "ApexDrive Car & Auto Showroom",
+        gradient: "linear-gradient(135deg, #111827, #1f2937)",
+        summary: "Sleek automotive showroom & car detailing storefront with model specs, EMI/inquiry form, and gallery.",
+        tiers: {
+          Bronze: { price: "₹2,499", note: "Car showcase page + service packages + direct call/WhatsApp CTA." },
+          Gold: { price: "₹5,999", note: "Interactive car filter + spec comparison + test-drive booking." },
+          Platinum: { price: "₹11,999", note: "AI car advisor bot + dynamic inventory UI + premium animations." }
+        }
+      },
+      {
+        id: "tshirt",
+        category: "T-Shirt",
+        name: "CoreTee Streetwear & T-Shirt Store",
+        gradient: "linear-gradient(135deg, #0d2329, #15343c)",
+        summary: "Modern apparel storefront built for graphic tees, oversized drops, and fast mobile checkout.",
+        tiers: {
+          Bronze: { price: "₹2,299", note: "Product lookbook grid + size chart + WhatsApp order flow." },
+          Gold: { price: "₹5,499", note: "Animated product cards + category filters + cart drawer." },
+          Platinum: { price: "₹10,999", note: "Full e-commerce storefront + AI size/style helper + custom UI." }
+        }
+      },
+      {
+        id: "shirt",
+        category: "Shirt",
+        name: "Vanguard Casual & Formal Shirts",
+        gradient: "linear-gradient(135deg, #182032, #25304a)",
+        summary: "Refined fashion store for formal, linen, and casual shirts with fabric details and color variants.",
+        tiers: {
+          Bronze: { price: "₹2,299", note: "Clean shirt catalog + fit guide + quick inquiry button." },
+          Gold: { price: "₹5,499", note: "Color/fit filters + animated showcase + shopping bag UI." },
+          Platinum: { price: "₹10,999", note: "Complete online store + AI outfit assistant + priority setup." }
+        }
+      },
+      {
+        id: "pants",
+        category: "Pants",
+        name: "Stratum Trousers, Denim & Cargo Store",
+        gradient: "linear-gradient(135deg, #141e26, #22303c)",
+        summary: "Structured clothing storefront for cargos, chinos, jeans, and joggers with waist/length guides.",
+        tiers: {
+          Bronze: { price: "₹2,299", note: "Starter pants catalog + size guide + direct order link." },
+          Gold: { price: "₹5,499", note: "Filterable styles + smooth animations + interactive cart." },
+          Platinum: { price: "₹10,999", note: "Full apparel store + AI fit finder + custom brand polish." }
+        }
+      }
+    ];
+
+    let selectedCategory = "All";
+    let focusedTier = "All";
+    let searchTerm = "";
+    const cardTierState = {};
+    catalog.forEach((item) => {
+      cardTierState[item.id] = "Gold";
+    });
+
+    const productsGrid = document.getElementById("productsGrid");
+    const emptyBox = document.getElementById("emptyBox");
+    const topSearchInput = document.getElementById("topSearchInput");
+    const searchSuggestions = document.getElementById("searchSuggestions");
+    const categoryChips = document.getElementById("categoryChips");
+    const tierChips = document.getElementById("tierChips");
+
+    function renderCatalog() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = catalog.filter((item) => {
+        const matchCat = selectedCategory === "All" || item.category === selectedCategory;
+        const matchSearch =
+          !q ||
+          item.category.toLowerCase().includes(q) ||
+          item.name.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          "bronze".includes(q) ||
+          "gold".includes(q) ||
+          "platinum".includes(q);
+        return matchCat && matchSearch;
+      });
+
+      productsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyBox.style.display = "block";
+        return;
+      }
+
+      emptyBox.style.display = "none";
+
+      filtered.forEach((item, idx) => {
+        if (focusedTier !== "All") {
+          cardTierState[item.id] = focusedTier;
+        }
+        const activeTier = cardTierState[item.id];
+        const tierData = item.tiers[activeTier];
+
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div>
+            <div class="card-visual" style="background: ${item.gradient};">
+              <div class="visual-top">
+                <span class="cat-pill">${item.category}</span>
+                <span class="cat-pill" style="color: #fde047; border-color: rgba(234,179,8,0.4);">${activeTier}</span>
+              </div>
+              <div class="visual-watermark">${item.category.toUpperCase()}</div>
+            </div>
+
+            <div class="card-body">
+              <div>
+                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.18rem; margin-bottom: 6px;">${item.name}</h3>
+                <p>${item.summary}</p>
+              </div>
+
+              <div class="mini-tier-tabs" role="tablist">
+                <button type="button" class="mini-tab ${activeTier === "Bronze" ? "active-bronze" : ""}" data-set-tier="Bronze">Bronze</button>
+                <button type="button" class="mini-tab ${activeTier === "Gold" ? "active-gold" : ""}" data-set-tier="Gold">Gold</button>
+                <button type="button" class="mini-tab ${activeTier === "Platinum" ? "active-platinum" : ""}" data-set-tier="Platinum">Platinum</button>
+              </div>
+
+              <div class="selected-tier-info">
+                <div class="selected-tier-head">
+                  <strong>${activeTier} Package</strong>
+                  <span class="selected-tier-price">${tierData.price}</span>
+                </div>
+                <div style="color: #cbd5e1;">${tierData.note}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-ask-ai="${item.id}">Ask AI</button>
+            <button type="button" class="btn btn-primary btn-sm" data-buy="${item.id}">Buy ${activeTier}</button>
+          </div>
+        `;
+
+        card.querySelectorAll("[data-set-tier]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            cardTierState[item.id] = btn.dataset.setTier;
+            focusedTier = "All";
+            syncTierChips();
+            renderCatalog();
+          });
+        });
+
+        card.querySelector("[data-ask-ai]").addEventListener("click", () => {
+          openAiDrawer();
+          handleUserChat(`Tell me about ${item.category} website (${activeTier} tier at ${tierData.price})`);
+        });
+
+        card.querySelector("[data-buy]").addEventListener("click", () => {
+          openOrderModal(item, activeTier);
+        });
+
+        productsGrid.appendChild(card);
+        requestAnimationFrame(() => {
+          setTimeout(() => card.classList.add("visible"), idx * 60);
+        });
+      });
+    }
+
+    function syncCategoryChips() {
+      categoryChips.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.cat === selectedCategory);
+      });
+    }
+
+    function syncTierChips() {
+      tierChips.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.tier === focusedTier);
+      });
+    }
+
+    // Search Bar & Dropdown Suggestions
+    topSearchInput.addEventListener("focus", () => {
+      searchSuggestions.classList.add("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("searchWrapper").contains(e.target)) {
+        searchSuggestions.classList.remove("open");
+      }
+    });
+
+    topSearchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      const matchCat = catalog.find((c) => c.category.toLowerCase() === searchTerm.trim().toLowerCase());
+      if (matchCat) {
+        selectedCategory = matchCat.category;
+        syncCategoryChips();
+      } else if (!searchTerm.trim()) {
+        selectedCategory = "All";
+        syncCategoryChips();
+      }
+      renderCatalog();
+    });
+
+    searchSuggestions.querySelectorAll("[data-pick]").forEach((tag) => {
+      tag.addEventListener("click", () => {
+        const picked = tag.dataset.pick;
+        topSearchInput.value = picked;
+        searchTerm = picked;
+        selectedCategory = picked;
+        syncCategoryChips();
+        searchSuggestions.classList.remove("open");
+        renderCatalog();
+        document.getElementById("marketplace").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    categoryChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      selectedCategory = btn.dataset.cat;
+      topSearchInput.value = selectedCategory === "All" ? "" : selectedCategory;
+      searchTerm = "";
+      syncCategoryChips();
+      renderCatalog();
+    });
+
+    tierChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      focusedTier = btn.dataset.tier;
+      syncTierChips();
+      renderCatalog();
+    });
+
+    document.querySelectorAll("[data-filter-tier]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        focusedTier = btn.dataset.filterTier;
+        syncTierChips();
+        renderCatalog();
+        document.getElementById("marketplace").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // AI Assistant Logic
+    const aiLauncher = document.getElementById("aiLauncher");
+    const openAiTopBtn = document.getElementById("openAiTopBtn");
+    const aiDrawer = document.getElementById("aiDrawer");
+    const aiClose = document.getElementById("aiClose");
+    const aiMessages = document.getElementById("aiMessages");
+    const aiForm = document.getElementById("aiForm");
+    const aiInput = document.getElementById("aiInput");
+
+    function openAiDrawer() {
+      aiDrawer.classList.add("open");
+      aiInput.focus();
+    }
+
+    aiLauncher.addEventListener("click", () => aiDrawer.classList.toggle("open"));
+    openAiTopBtn.addEventListener("click", openAiDrawer);
+    aiClose.addEventListener("click", () => aiDrawer.classList.remove("open"));
+
+    function appendMsg(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender === "user" ? "msg-user" : "msg-bot"}`;
+      div.textContent = text;
+      aiMessages.appendChild(div);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function generateAiReply(question) {
+      const q = question.toLowerCase();
+
+      if (q.includes("bronze") && q.includes("platinum")) {
+        return "Here is how our 3 tiers compare:\n• Bronze (₹1,999–₹2,499): Lowest price, clean mobile-ready starter website.\n• Gold (₹4,999–₹5,999): Mid-tier with animations, booking/catalog flow & custom branding.\n• Platinum (₹9,999–₹11,999): Highest tier with built-in AI assistant, full e-commerce/filters & priority support.";
+      }
+
+      const matchedItem = catalog.find(
+        (item) =>
+          q.includes(item.category.toLowerCase()) ||
+          (item.category === "T-Shirt" && (q.includes("tshirt") || q.includes("t shirt"))) ||
+          (q.includes("cloth") || q.includes("fashion") || q.includes("apparel"))
+      );
+
+      if (matchedItem) {
+        return `${matchedItem.name} (${matchedItem.category}) is available in 3 tiers:\n• Bronze: ${matchedItem.tiers.Bronze.price} — ${matchedItem.tiers.Bronze.note}\n• Gold: ${matchedItem.tiers.Gold.price} — ${matchedItem.tiers.Gold.note}\n• Platinum: ${matchedItem.tiers.Platinum.price} — ${matchedItem.tiers.Platinum.note}\nClick "Buy" on the card to place your order!`;
+      }
+
+      if (q.includes("bronze")) {
+        return "Bronze is our most affordable starter tier (starting at ₹1,999). It includes a fast, responsive website with essential sections and direct WhatsApp/contact integration.";
+      }
+      if (q.includes("gold")) {
+        return "Gold is our most popular business tier (starting at ₹4,999). It adds smooth animations, multi-section layouts, booking/catalog flows, and custom brand colors.";
+      }
+      if (q.includes("platinum")) {
+        return "Platinum is our flagship top tier (starting at ₹9,999). It includes everything in Gold plus a built-in AI customer assistant, advanced filtering/cart features, and dedicated setup.";
+      }
+      if (q.includes("time") || q.includes("delivery") || q.includes("how")) {
+        return "Bronze websites are delivered within 24–48 hours, Gold in 2–4 days, and Platinum custom builds in 4–7 days with your logo and business details.";
+      }
+
+      return "I can help you pick the right website for Salon, Gym, Car, T-Shirt, Shirt, or Pants—and explain our Bronze (budget), Gold (pro), and Platinum (flagship) tiers. Which business are you building for?";
+    }
+
+    function handleUserChat(text) {
+      appendMsg(text, "user");
+      setTimeout(() => {
+        appendMsg(generateAiReply(text), "bot");
+      }, 280);
+    }
+
+    aiForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = aiInput.value.trim();
+      if (!val) return;
+      aiInput.value = "";
+      handleUserChat(val);
+    });
+
+    document.querySelectorAll(".quick-q").forEach((btn) => {
+      btn.addEventListener("click", () => handleUserChat(btn.dataset.q));
+    });
+
+    // Order Modal Logic
+    const orderModal = document.getElementById("orderModal");
+    const closeOrderModal = document.getElementById("closeOrderModal");
+    const orderSummary = document.getElementById("orderSummary");
+    const orderForm = document.getElementById("orderForm");
+    let currentOrder = null;
+
+    function openOrderModal(item, tier) {
+      currentOrder = { item, tier, price: item.tiers[tier].price };
+      document.getElementById("orderModalTitle").textContent = `Buy ${item.category} Website (${tier})`;
+      orderSummary.innerHTML = `
+        <div><strong>Template:</strong> ${item.name}</div>
+        <div><strong>Selected Level:</strong> ${tier} Edition</div>
+        <div><strong>Price:</strong> <span style="color: var(--gold); font-weight: 700;">${item.tiers[tier].price}</span></div>
+        <div style="margin-top: 6px; color: var(--text-muted);">${item.tiers[tier].note}</div>
+      `;
+      orderModal.classList.add("open");
+    }
+
+    closeOrderModal.addEventListener("click", () => orderModal.classList.remove("open"));
+    orderModal.addEventListener("click", (e) => {
+      if (e.target === orderModal) orderModal.classList.remove("open");
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const buyer = document.getElementById("buyerName").value.trim();
+      const contact = document.getElementById("buyerContact").value.trim();
+      orderModal.classList.remove("open");
+      openAiDrawer();
+      appendMsg(
+        `Thank you, ${buyer}! Your request for "${currentOrder.item.name}" (${currentOrder.tier} Tier — ${currentOrder.price}) has been logged. Our Synth Layer team will reach out at ${contact} shortly.`,
+        "bot"
+      );
+      orderForm.reset();
+    });
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+    renderCatalog();
+  </script>
+</body>
+</html>
